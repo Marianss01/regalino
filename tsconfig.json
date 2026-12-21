@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    /* Script "classico" (niente moduli ES): così index.html funziona
+       anche aperto con doppio clic, tramite il protocollo file:// */
+    "target": "ES2019",
+    "module": "none",
+    "lib": ["ES2019", "DOM", "DOM.Iterable"],
+    "rootDir": "src",
+    "outDir": "dist",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noImplicitReturns": true,
+    "removeComments": false
+  },
+  "include": ["src/**/*.ts"]
+}

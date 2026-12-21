@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f0e3">
+
+  <!-- ✏️ MODIFICA: titolo che compare nella scheda del browser -->
+  <title>Per te ♥</title>
+
+  <!-- Font: se non c'è connessione il sito usa i font di sistema (sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Script classico (non un modulo ES) caricato con "defer":
+       viene eseguito quando l'HTML è stato letto tutto, quindi trova già tutti gli elementi.
+       È un file compilato da src/main.ts con "npm run build". -->
+  <script src="dist/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Barra sottile in alto che si riempie man mano che si scorre -->
+  <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div>
+
+  <!-- =========================================================
+       1. INTRODUZIONE
+       ========================================================= -->
+  <header class="hero">
+    <!-- Cuori che fluttuano sullo sfondo: vengono generati da main.ts -->
+    <div class="hero__hearts" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <!-- ✏️ MODIFICA: piccola riga sopra il titolo -->
+      <p class="eyebrow">Il tuo regalino</p>
+
+      <!-- ✏️ MODIFICA: titolo principale -->
+      <h1 class="hero__title">Ciao more!<br>+4</h1>
+
+      <!-- ✏️ MODIFICA: sottotitolo -->
+      <p class="hero__subtitle">Proprio oggi, 4 anni fa ci siamo scelti per la prima volta!</p>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <span class="scroll-hint__label">Scorri</span>
+      <span class="scroll-hint__line"></span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         MESSAGGI CHE APPAIONO DURANTE LO SCROLL
+         ---------------------------------------------------------
+         Ogni elemento con classe "reveal" parte invisibile e
+         compare quando entra nello schermo (vedi main.ts e la
+         sezione "SCROLL REVEAL" in style.css).
+
+         data-reveal sceglie l'animazione d'ingresso:
+           "up"    → sale dal basso (predefinita)
+           "left"  → entra da sinistra
+           "right" → entra da destra
+           "zoom"  → si ingrandisce
+
+         ✏️ MODIFICA: puoi aggiungere o togliere quanti
+         <article class="message ..."> vuoi: lo script li trova da solo.
+         ========================================================= -->
+    <section class="story" aria-label="Messaggi">
+
+      <article class="message message--left reveal" data-reveal="left">
+        <span class="message__number"></span>
+        <!-- ✏️ MODIFICA -->
+        <h2 class="message__title">E da lì ci siamo scelti ogni altro giorno</h2>
+        <p class="message__text">Penserai: "ma chi me lo ha fatto fare?"</p>
+      </article>
+
+      <div class="divider reveal" data-reveal="zoom" aria-hidden="true">♥</div>
+
+      <article class="message message--right reveal" data-reveal="right">
+        <span class="message__number"></span>
+        <!-- ✏️ MODIFICA -->
+        <h2 class="message__title">E sono davvero contento che non ti sia mai data una risposta a quella domanda :)</h2>
+        <p class="message__text">Apparte gli scherzi, sappi che ogni giorno sono contento di svegliarmi sapendo
+          quanto sono fortunato ad averti, di sapere che tu sei lì vicino a me, che sei casa, sempre.
+        </p>
+      </article>
+
+      <div class="divider reveal" data-reveal="zoom" aria-hidden="true">♥</div>
+
+      <article class="message message--left reveal" data-reveal="left">
+        <span class="message__number"></span>
+        <!-- ✏️ MODIFICA -->
+        <h2 class="message__title">Questo è il tuo regalo!!</h2>
+        <p class="message__text">So che, forse, avresti preferito una super borsa di lusso!!</p>
+      </article>
+
+      <div class="divider reveal" data-reveal="zoom" aria-hidden="true">♥</div>
+
+      <article class="message message--center reveal" data-reveal="zoom">
+        <span class="message__number"></span>
+        <!-- ✏️ MODIFICA -->
+        <h2 class="message__title">Mi dispiace, ho pensato di voler fare una nuova esperienza insieme!</h2>
+        <p class="message__text">Ho pensato ad un bel viaggetto io e te...</p>
+      </article>
+
+    </section>
+
+    <!-- =========================================================
+         2. LA DOMANDA  →  3. I BIGLIETTI
+         ========================================================= -->
+    <section class="finale" id="finale">
+
+      <!-- Box con la domanda: viene nascosto quando si preme "Sì" -->
+      <div class="question reveal" data-reveal="up" id="question">
+        <span class="question__ornament" aria-hidden="true">✦ ♥ ✦</span>
+
+        <!-- ✏️ MODIFICA: la domanda -->
+        <h2 class="question__title">Ti va di fare un viaggetto con me?</h2>
+
+        <!-- ✏️ MODIFICA: riga sotto la domanda -->
+        <p class="question__text">La risposta giusta è solo una, mi dispiace eheheh</p>
+
+        <div class="question__actions">
+          <button type="button" class="btn btn--yes" id="btn-yes">Sì</button>
+          <button type="button" class="btn btn--no" id="btn-no">No</button>
+        </div>
+      </div>
+
+      <!-- Biglietti: nascosti ("hidden") finché non si preme "Sì" -->
+      <div class="tickets" id="tickets" hidden aria-live="polite">
+
+        <!-- ✏️ MODIFICA: frase sopra i biglietti -->
+        <p class="tickets__intro eyebrow">On y va!</p>
+
+        <div class="tickets__stack">
+
+          <!-- Biglietto DIETRO: decorativo, se ne vedono solo il bordo superiore e destro -->
+          <div class="ticket ticket--back" aria-hidden="true"></div>
+
+          <!-- Biglietto DAVANTI -->
+          <article class="ticket ticket--front" aria-label="Carta d'imbarco">
+
+            <!-- Parte principale -->
+            <div class="ticket__main">
+              <div class="ticket__header">
+                <div class="ticket__airline">
+                  <svg class="ticket__logo" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                  </svg>
+                  <!-- ✏️ MODIFICA: nome della "compagnia aerea" -->
+                  <span>Ryanair (purtroppo)</span>
+                </div>
+                <span class="ticket__type">Boarding Pass</span>
+              </div>
+
+              <div class="ticket__body">
+
+                <!-- ✏️ MODIFICA: immagine della destinazione.
+                     Metti il file nella cartella "assets" e cambia src.
+                     Se l'immagine manca compare un riquadro segnaposto. -->
+                <figure class="ticket__photo" id="ticket-photo">
+                  <img src="assets/destinazione.jpg" alt="La nostra destinazione" id="ticket-img">
+                  <figcaption class="ticket__photo-empty">Inserisci qui la tua immagine<br><small>assets/destinazione.jpg</small></figcaption>
+                  <span class="ticket__stamp" aria-hidden="true">Confermato<br>♥</span>
+                </figure>
+
+                <div class="ticket__info">
+                  <div class="route">
+                    <div class="route__point">
+                      <span class="label">Da</span>
+                      <!-- ✏️ MODIFICA: codice aeroporto (3 lettere) e città di partenza -->
+                      <span class="route__code">FCO/ORY</span>
+                      <span class="route__city">Roma o Parigi</span>
+                    </div>
+
+                    <div class="route__path" aria-hidden="true">
+                      <span class="route__line"></span>
+                      <svg class="route__plane" viewBox="0 0 24 24">
+                        <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                      </svg>
+                    </div>
+
+                    <div class="route__point route__point--to">
+                      <span class="label">A</span>
+                      <!-- ✏️ MODIFICA: codice aeroporto e DESTINAZIONE -->
+                      <span class="route__code">RAK</span>
+                      <span class="route__city">Marrakech</span>
+                    </div>
+                  </div>
+
+                  <dl class="details">
+                    <div class="details__item details__item--wide">
+                      <dt class="label">Passeggeri</dt>
+                      <!-- ✏️ MODIFICA -->
+                      <dd>NOIIII</dd>
+                    </div>
+                    <div class="details__item">
+                      <dt class="label">Data</dt>
+                      <!-- ✏️ MODIFICA -->
+                      <dd>DA DECIDERE</dd>
+                    </div>
+                    <div class="details__item">
+                      <dt class="label">Volo</dt>
+                      <dd>AM 1402</dd>
+                    </div>
+                    <div class="details__item">
+                      <dt class="label">Gate</dt>
+                      <dd>---</dd>
+                    </div>
+                    <div class="details__item">
+                      <dt class="label">Imbarco</dt>
+                      <!-- ✏️ MODIFICA -->
+                      <dd>con calma</dd>
+                    </div>
+                    <div class="details__item">
+                      <dt class="label">Classe</dt>
+                      <dd>Prima(magari)</dd>
+                    </div>
+                    <div class="details__item">
+                      <dt class="label">Posti</dt>
+                      <dd>14A · 14B</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tagliandino staccabile (separato dalla linea tratteggiata) -->
+            <div class="ticket__stub">
+              <span class="ticket__type ticket__type--stub">Boarding Pass</span>
+
+              <div class="stub__destination">
+                <span class="label">Destinazione</span>
+                <!-- ✏️ MODIFICA: DESTINAZIONE (ripetuta sul tagliandino) -->
+                <span class="stub__city">Marrakech</span>
+              </div>
+
+              <div class="stub__row">
+                <div><span class="label">Volo</span><span class="stub__value">AM 1402</span></div>
+                <div><span class="label">Posti</span><span class="stub__value">14A·B</span></div>
+              </div>
+
+              <!-- Codice a barre disegnato in CSS -->
+              <div class="barcode" aria-hidden="true"></div>
+              <!-- ✏️ MODIFICA -->
+              <span class="stub__note">Valido per sempre</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- ✏️ MODIFICA: frase sotto i biglietti -->
+        <p class="tickets__outro">Ti amo tantissimo.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <!-- ✏️ MODIFICA -->
+    <p>fatto a mano, con amore</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,1091 @@
+/* ==========================================================================
+   VARIABILI
+   ✏️ Cambia qui i colori e i font di tutto il sito.
+   Stile: giocoso, "ad adesivo" — sfondo beige, elementi pastello con
+   contorno nero spesso e ombra nera piena spostata. Le scritte sono sempre nere.
+   ========================================================================== */
+:root {
+  /* Sfondo e inchiostro (testo, bordi, ombre) */
+  --bg: #f7f0e3;
+  --bg-dots: #eadfca;
+  --ink: #1b1b1b;
+  --paper: #fffaf1;
+
+  /* Pastelli: uno per ogni elemento */
+  --pink: #ffb8cb;
+  --mint: #b6ecd2;
+  --lilac: #d6c5f7;
+  --butter: #ffe596;
+  --sky: #b4dbf7;
+  --peach: #ffcaa6;
+
+  /* Stile "adesivo" */
+  --border: 3px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --radius: 22px;
+
+  --font-display: "Fredoka", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* curva che "rimbalza" un po' oltre la destinazione: effetto molla */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --space: clamp(1.25rem, 5vw, 3rem);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  /* pallini leggeri sullo sfondo beige */
+  background:
+    radial-gradient(circle, var(--bg-dots) 1.6px, transparent 2px) 0 0 / 26px 26px,
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+}
+
+/* Etichetta-adesivo (es. "Il tuo regalino") */
+.eyebrow {
+  justify-self: center;
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: var(--butter);
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  rotate: -3deg;
+}
+
+.label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   BARRA DI AVANZAMENTO SCROLL
+   La larghezza viene aggiornata da main.ts tramite transform: scaleX(0 → 1)
+   ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 8px;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  display: block;
+  height: 100%;
+  /* strisce arcobaleno pastello */
+  background: linear-gradient(90deg,
+      var(--pink) 0 20%, var(--peach) 20% 40%, var(--butter) 40% 60%,
+      var(--mint) 60% 80%, var(--sky) 80% 100%);
+  border-bottom: 2px solid var(--ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* ==========================================================================
+   HERO (prima schermata)
+   ========================================================================== */
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--space);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Due "macchie" di colore decorative dietro al titolo */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border: var(--border);
+  pointer-events: none;
+}
+
+.hero::before {
+  width: clamp(140px, 30vw, 260px);
+  aspect-ratio: 1;
+  top: 12%;
+  left: -40px;
+  background: var(--mint);
+  border-radius: 46% 54% 60% 40% / 50% 40% 60% 50%;
+  animation: wobble 9s ease-in-out infinite;
+}
+
+.hero::after {
+  width: clamp(120px, 26vw, 220px);
+  aspect-ratio: 1;
+  bottom: 14%;
+  right: -36px;
+  background: var(--lilac);
+  border-radius: 58% 42% 38% 62% / 45% 60% 40% 55%;
+  animation: wobble 11s ease-in-out infinite reverse;
+}
+
+@keyframes wobble {
+  50% {
+    transform: rotate(14deg) scale(1.06);
+  }
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.25rem;
+  animation: hero-in 1.2s var(--ease-bounce) both;
+}
+
+.hero__title {
+  font-size: clamp(3.4rem, 15vw, 8rem);
+  font-weight: 700;
+  /* il testo resta nero: l'ombra rosa è solo decorazione */
+  text-shadow: 5px 5px 0 var(--pink);
+  rotate: -2deg;
+}
+
+.hero__subtitle {
+  font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+  font-weight: 700;
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.85);
+  }
+}
+
+/* Cuori fluttuanti (creati in main.ts, che sceglie anche il colore) */
+.hero__hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -10%;
+  color: var(--heart-color, var(--pink));
+  -webkit-text-stroke: 1.5px var(--ink);
+  opacity: 0;
+  animation: float-up linear infinite;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--heart-opacity, 0.8);
+  }
+  85% {
+    opacity: var(--heart-opacity, 0.8);
+  }
+  100% {
+    transform: translateY(-115vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* Indicatore "scorri" */
+.scroll-hint {
+  position: absolute;
+  z-index: 1;
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+  transition: opacity 0.4s;
+}
+
+.scroll-hint__label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* una freccia che rimbalza, disegnata con due bordi ruotati */
+.scroll-hint__line {
+  width: 18px;
+  height: 18px;
+  border-right: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  rotate: 45deg;
+  animation: bounce-arrow 1.2s ease-in-out infinite;
+}
+
+@keyframes bounce-arrow {
+  50% {
+    transform: translate(5px, 5px);
+  }
+}
+
+/* main.ts aggiunge questa classe al body appena si inizia a scorrere */
+.has-scrolled .scroll-hint {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   SCROLL REVEAL  —  come compaiono i messaggi
+   --------------------------------------------------------------------------
+   Il meccanismo è diviso in due:
+
+   1) CSS (qui): definisce DUE stati per ogni elemento ".reveal"
+        - stato iniziale  → invisibile e spostato (opacity: 0 + transform)
+        - stato finale    → visibile e al suo posto (classe ".is-visible")
+      e una "transition" che anima il passaggio da uno stato all'altro.
+
+   2) TypeScript (main.ts): un IntersectionObserver osserva gli elementi
+      e, quando uno entra nello schermo, gli aggiunge ".is-visible".
+      Il browser allora anima da solo il cambiamento grazie alla transition.
+
+   Perché ".js .reveal" e non solo ".reveal"?
+   La classe "js" sull'<html> viene aggiunta dallo script. Se per qualche
+   motivo lo script non venisse caricato, gli elementi resterebbero visibili
+   invece di rimanere nascosti per sempre.
+
+   Nota: le card sono leggermente inclinate con la proprietà "rotate" (non
+   con "transform"), così l'inclinazione non viene azzerata dallo stato
+   finale "transform: none".
+   ========================================================================== */
+.js .reveal {
+  opacity: 0;
+  /* Animiamo solo opacity e transform: sono le proprietà che il browser
+     riesce ad animare in modo fluido (senza ricalcolare il layout).
+     Per transform usiamo la curva "bounce": l'elemento arriva con un rimbalzo. */
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.9s var(--ease-bounce);
+  /* --reveal-delay può essere impostato da main.ts per sfalsare gli ingressi */
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+/* Posizioni di partenza, una per ogni valore di data-reveal */
+.js .reveal[data-reveal="up"] {
+  transform: translateY(60px);
+}
+.js .reveal[data-reveal="left"] {
+  transform: translateX(-80px) rotate(-8deg);
+}
+.js .reveal[data-reveal="right"] {
+  transform: translateX(80px) rotate(8deg);
+}
+.js .reveal[data-reveal="zoom"] {
+  transform: scale(0.5);
+}
+
+/* Stato finale: tutto torna "normale". La transition fa il resto. */
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   MESSAGGI  —  ogni messaggio è una card colorata
+   ========================================================================== */
+.story {
+  display: grid;
+  gap: clamp(3rem, 14vh, 7rem);
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(4rem, 16vh, 9rem) var(--space);
+}
+
+.message {
+  position: relative;
+  max-width: 34rem;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background: var(--card, var(--pink));
+  border: var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  rotate: -1.5deg;
+}
+
+/* Un colore diverso per ogni card, a rotazione */
+.message:nth-of-type(4n + 1) { --card: var(--pink); }
+.message:nth-of-type(4n + 2) { --card: var(--sky); }
+.message:nth-of-type(4n + 3) { --card: var(--mint); }
+.message:nth-of-type(4n + 4) { --card: var(--lilac); }
+
+.message--right {
+  justify-self: end;
+  text-align: right;
+  rotate: 1.5deg;
+}
+
+.message--center {
+  justify-self: center;
+  text-align: center;
+  rotate: 0deg;
+}
+
+/* Numero del messaggio come bollino */
+.message__number {
+  position: absolute;
+  top: -1.1rem;
+  left: 1.25rem;
+  display: grid;
+  place-items: center;
+  min-width: 2.4rem;
+  height: 2.4rem;
+  padding: 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: var(--butter);
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  rotate: -8deg;
+}
+
+.message__number:empty {
+  display: none;
+}
+
+.message--right .message__number {
+  left: auto;
+  right: 1.25rem;
+  rotate: 8deg;
+}
+
+.message--center .message__number {
+  left: 50%;
+  translate: -50% 0;
+  rotate: 0deg;
+}
+
+.message__title {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.7rem, 7vw, 2.6rem);
+}
+
+.message__text {
+  font-size: clamp(1rem, 3.5vw, 1.1rem);
+  font-weight: 600;
+}
+
+.divider {
+  justify-self: center;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--peach);
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+.divider.is-visible {
+  animation: heartbeat 1.6s ease-in-out infinite 1s;
+}
+
+@keyframes heartbeat {
+  0%, 100% { scale: 1; }
+  15% { scale: 1.25; }
+  30% { scale: 1; }
+  45% { scale: 1.15; }
+}
+
+/* ==========================================================================
+   DOMANDA
+   ========================================================================== */
+.finale {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--space);
+}
+
+.question {
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  padding: clamp(2.5rem, 8vw, 3.25rem) clamp(1.5rem, 6vw, 2.75rem);
+  text-align: center;
+  background: var(--butter);
+  border: var(--border);
+  border-radius: 28px;
+  box-shadow: 10px 10px 0 var(--ink);
+  rotate: -1deg;
+}
+
+/* Nastro adesivo in cima al box */
+.question::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 110px;
+  height: 30px;
+  translate: -50% 0;
+  rotate: 4deg;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 6px, rgba(255, 255, 255, 0.45) 6px 12px),
+    var(--pink);
+  border: 2px solid var(--ink);
+  pointer-events: none;
+}
+
+.question__ornament {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.3em;
+}
+
+.question__title {
+  font-size: clamp(2.2rem, 9vw, 3rem);
+  font-weight: 700;
+}
+
+.question__text {
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+
+.question__actions {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+}
+
+/* Animazione d'uscita quando si preme "Sì" */
+.js .question.is-leaving {
+  opacity: 0;
+  transform: scale(0.6) rotate(-10deg);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+  transition-delay: 0ms;
+}
+
+/* ==========================================================================
+   BOTTONI  —  premuti "affondano" nell'ombra
+   ========================================================================== */
+.btn {
+  min-width: 7.5rem;
+  padding: 0.8rem 1.75rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  border: var(--border);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    box-shadow 0.15s,
+    transform 0.25s var(--ease-bounce);
+}
+
+.btn:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 4px;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px) rotate(-3deg);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.btn--yes {
+  background: var(--mint);
+}
+
+.btn--no {
+  background: var(--pink);
+}
+
+/* Quando il "No" inizia a scappare diventa "fixed": la sua posizione
+   (left/top) viene impostata da main.ts e animata da questa transition. */
+.btn--no.is-runaway {
+  position: fixed;
+  z-index: 40;
+  margin: 0;
+  transition:
+    left 0.45s var(--ease-bounce),
+    top 0.45s var(--ease-bounce),
+    opacity 0.4s,
+    transform 0.4s var(--ease-out);
+}
+
+.btn--no.is-gone {
+  opacity: 0;
+  transform: scale(0.3) rotate(-40deg);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   ESPLOSIONE DI CUORI (quando si preme "Sì")
+   ========================================================================== */
+.burst-heart {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  font-size: var(--size, 1rem);
+  color: var(--color, var(--pink));
+  -webkit-text-stroke: 1.5px var(--ink);
+  translate: -50% -50%;
+  animation: burst 1.4s var(--ease-out) forwards;
+}
+
+@keyframes burst {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   BIGLIETTI
+   ========================================================================== */
+.tickets {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  width: 100%;
+}
+
+.tickets__intro,
+.tickets__outro {
+  text-align: center;
+}
+
+.tickets__intro {
+  font-size: 1.2rem;
+  background: var(--mint);
+}
+
+.tickets__outro {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  font-weight: 700;
+  text-shadow: 3px 3px 0 var(--butter);
+}
+
+/* Contenitore dei due biglietti: quello dietro è posizionato in assoluto
+   sopra la stessa area e poi spostato in alto a destra. */
+.tickets__stack {
+  position: relative;
+  /* spazio per la parte del biglietto dietro che sporge a destra */
+  width: calc(100% - 18px);
+  max-width: 400px;
+  margin-top: 16px;
+  translate: -8px 0;
+}
+
+.ticket {
+  border-radius: var(--radius);
+}
+
+/* --- Biglietto dietro --------------------------------------------------- */
+.ticket--back {
+  position: absolute;
+  inset: 0;
+  /* si spostano in alto e a destra: si vedono solo il bordo superiore e destro */
+  transform: translate(14px, -14px);
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0 8px, transparent 8px 16px),
+    var(--lilac);
+  border: var(--border);
+}
+
+/* --- Biglietto davanti ------------------------------------------------- */
+/* Il contorno nero segue anche le tacche perché è fatto con drop-shadow
+   (che segue la forma reale dopo la mask) invece che con "border":
+   quattro ombre da 2px in ogni direzione = contorno, l'ultima = ombra piena. */
+.ticket--front {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  filter:
+    drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink))
+    drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink))
+    drop-shadow(7px 7px 0 var(--ink));
+}
+
+/* Le "tacche" semicircolari ai lati della linea tratteggiata sono fatte con
+   una mask: due gradienti radiali che "bucano" il biglietto. Ogni gradiente
+   copre metà elemento, così non serve combinarli. */
+.ticket__main,
+.ticket__stub {
+  --notch: 14px;
+}
+
+.ticket__main {
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: var(--radius) var(--radius) 0 0;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+.ticket__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  color: var(--ink);
+  background: var(--sky);
+  border-bottom: var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.ticket__airline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.ticket__logo {
+  width: 22px;
+  height: 22px;
+  fill: var(--pink);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  transform: rotate(45deg);
+}
+
+.ticket__type {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
+.ticket__body {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem;
+}
+
+/* Foto della destinazione */
+.ticket__photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--lilac);
+  border: var(--border);
+  border-radius: 14px;
+}
+
+.ticket__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ticket__photo-empty {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-content: center;
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  background:
+    repeating-linear-gradient(45deg, transparent 0 12px, rgba(255, 255, 255, 0.45) 12px 24px),
+    var(--lilac);
+}
+
+/* main.ts aggiunge "is-empty" se l'immagine non si carica */
+.ticket__photo.is-empty img {
+  display: none;
+}
+
+.ticket__photo.is-empty .ticket__photo-empty {
+  display: grid;
+}
+
+/* Timbro "Confermato" */
+.ticket__stamp {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: grid;
+  place-content: center;
+  width: 64px;
+  height: 64px;
+  font-family: var(--font-display);
+  font-size: .45rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--pink);
+  border: var(--border);
+  border-radius: 50%;
+  outline: 2px dashed var(--ink);
+  outline-offset: -9px;
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-14deg);
+}
+
+/* Tratta Da → A */
+.route {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.route__point--to {
+  text-align: right;
+}
+
+.route__code {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* la destinazione viene "evidenziata" come con un evidenziatore */
+.route__point--to .route__code {
+  background: linear-gradient(transparent 55%, var(--pink) 55% 90%, transparent 90%);
+}
+
+.route__city {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.route__path {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 24px;
+}
+
+.route__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 2.5px dashed var(--ink);
+}
+
+.route__plane {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  box-sizing: content-box;
+  fill: var(--sky);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  background: var(--paper);
+  transform: rotate(90deg);
+}
+
+/* Dettagli del volo */
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem 0.75rem;
+  margin: 1.25rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 2.5px dashed var(--ink);
+}
+
+.details__item--wide {
+  grid-column: 1 / -1;
+}
+
+.details dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.details__item--wide dd {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* --- Tagliandino --------------------------------------------------------- */
+.ticket__stub {
+  display: grid;
+  gap: 1rem;
+  padding: 1.4rem 1.25rem 1.25rem;
+  color: var(--ink);
+  background: var(--peach);
+  border-top: 3px dashed var(--ink);
+  border-radius: 0 0 var(--radius) var(--radius);
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+.ticket__type--stub {
+  justify-self: start;
+}
+
+.stub__city {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stub__row {
+  display: flex;
+  gap: 2rem;
+}
+
+.stub__value {
+  font-weight: 800;
+}
+
+/* Codice a barre: righe verticali di spessore diverso con gradienti ripetuti */
+.barcode {
+  height: 46px;
+  padding: 0;
+  background:
+    repeating-linear-gradient(90deg,
+      var(--ink) 0 2px, transparent 2px 4px,
+      var(--ink) 4px 5px, transparent 5px 8px,
+      var(--ink) 8px 11px, transparent 11px 12px,
+      var(--ink) 12px 13px, transparent 13px 16px);
+}
+
+.stub__note {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* --- Animazione d'arrivo dei biglietti ------------------------------------ */
+.tickets.is-arriving .tickets__intro {
+  animation: fade-up 0.8s var(--ease-bounce) both;
+}
+
+.tickets.is-arriving .ticket--back {
+  animation: ticket-back-in 0.9s var(--ease-bounce) 0.15s both;
+}
+
+.tickets.is-arriving .ticket--front {
+  animation: ticket-front-in 1s var(--ease-bounce) 0.35s both;
+}
+
+.tickets.is-arriving .tickets__outro {
+  animation: fade-up 0.8s var(--ease-bounce) 1.2s both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.8);
+  }
+}
+
+@keyframes ticket-back-in {
+  from {
+    opacity: 0;
+    transform: translate(14px, 60px) rotate(8deg);
+  }
+}
+
+@keyframes ticket-front-in {
+  from {
+    opacity: 0;
+    transform: translateY(80px) rotate(-6deg);
+  }
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer {
+  padding: 2rem var(--space) max(2rem, env(safe-area-inset-bottom));
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   SCHERMI PIÙ GRANDI (tablet / desktop)
+   Il sito è mobile-first: qui sotto solo ciò che cambia da 760px in su.
+   ========================================================================== */
+@media (min-width: 760px) {
+  .message {
+    padding: 2.25rem 2.25rem 2rem;
+  }
+
+  .tickets__stack {
+    max-width: 860px;
+  }
+
+  /* Biglietto orizzontale: parte principale a sinistra, tagliandino a destra */
+  .ticket--front {
+    flex-direction: row;
+  }
+
+  .ticket__main {
+    flex: 1;
+    border-radius: var(--radius) 0 0 var(--radius);
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+
+  .ticket__header {
+    border-radius: var(--radius) 0 0 0;
+    padding: 1rem 1.75rem;
+  }
+
+  .ticket__body {
+    grid-template-columns: 0.9fr 1fr;
+    align-items: center;
+    gap: 1.75rem;
+    padding: 1.75rem;
+  }
+
+  .ticket__photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .ticket__stub {
+    flex: 0 0 240px;
+    align-content: space-between;
+    padding: 1.75rem 1.5rem;
+    border-top: 0;
+    border-left: 3px dashed var(--ink);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+
+  .ticket--back {
+    transform: translate(16px, -16px);
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITÀ: chi ha attivato "riduci movimento" vede tutto senza animazioni
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .floating-heart {
+    display: none;
+  }
+}
